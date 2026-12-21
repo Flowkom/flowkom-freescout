@@ -225,6 +225,9 @@ Lösung ist oft die einfachere, für den Nutzer und im Code.
   nachgeprüft werden danach die Tests der behobenen Stellen, kein zweites Review. Keine
   Review-Runden für Kleinigkeiten.
 - **Tests:** lokal die betroffenen Suiten; über den Rest entscheidet das CI-Gate.
+- **Strengere Prüfung am Server:** Lehnt eine Route nach der Änderung mehr ab als vorher, nennt der PR alle
+  Aufrufer (Weboberfläche, FlowGo, Worker, interne Aufrufe), und ein Test je Aufrufer schickt dessen
+  echten Body durch die echte Prüfung. Eine Attrappe, die jeden Body annimmt, zählt nicht als Beleg.
 - **Abnahme** bei Größe Groß einmal vor dem Merge der Welle, die das Feature für Nutzer
   freischaltet: in der laufenden Anwendung gegen die Spec (Akzeptanzkriterien, berührte
   Checklistenpunkte, Design-Zustände), im Flowkom-Repo auf Staging über den Skill `staging`. Das
